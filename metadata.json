@@ -1,0 +1,6 @@
+{
+  "name": "Notas al Margen",
+  "description": "Un ecosistema cultural y literario interactivo para escritores y lectores. Incluye red social, club de lectura Ecos de Papel, taller de escritura, maquetador editorial y registro de derechos de autor con MargenCoins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
