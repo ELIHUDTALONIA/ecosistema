@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --fondo-base: #F6F2EE;
+  --tarjeta-bloque: #D6C2B5;
+  --texto-principal: #2F2A26;
+  --acento-suave: #D7E6D8;
+  --acento-medio: #B8C7B6;
+  --acento-oscuro: #5E6C60;
+
+  /* LIGHT MODE PALETTE mapped to client brand values */
+  --color-main-bg: var(--fondo-base);
+  --color-card-bg: var(--tarjeta-bloque);
+  --color-main-text: var(--texto-principal);
+  --color-secondary-text: var(--acento-oscuro);
+  --color-primary-btn: var(--acento-oscuro);
+  --color-primary-btn-hover: var(--acento-medio);
+  --color-secondary-btn: var(--acento-medio);
+  --color-secondary-btn-hover: var(--acento-suave);
+  --color-soft-borders: var(--acento-medio);
+  
+  --color-main-bg-40: rgba(246, 242, 238, 0.4);
+  --color-main-bg-20: rgba(246, 242, 238, 0.2);
+  --color-card-bg-90: rgba(214, 194, 181, 0.9);
+  --color-card-bg-80: rgba(214, 194, 181, 0.8);
+  
+  --color-gold-text: var(--acento-oscuro);
+  --color-badge-gold-bg: rgba(215, 230, 216, 0.4);
+}
+
+.dark, html.dark, .dark body {
+  /* Keep cohesive warm system across states */
+  --color-main-bg: #2F2A26;
+  --color-card-bg: #413B36;
+  --color-main-text: #F6F2EE;
+  --color-secondary-text: #B8C7B6;
+  --color-primary-btn: #B8C7B6;
+  --color-primary-btn-hover: #D7E6D8;
+  --color-secondary-btn: #D7E6D8;
+  --color-secondary-btn-hover: #F6F2EE;
+  --color-soft-borders: #5E6C60;
+  
+  --color-main-bg-40: rgba(47, 42, 38, 0.4);
+  --color-main-bg-20: rgba(47, 42, 38, 0.2);
+  --color-card-bg-90: rgba(65, 59, 54, 0.9);
+  --color-card-bg-80: rgba(65, 59, 54, 0.8);
+
+  --color-gold-text: #D7E6D8;
+  --color-badge-gold-bg: rgba(94, 108, 96, 0.25);
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Playfair Display', serif;
+  --font-script: 'Alex Brush', 'Dancing Script', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Invert scales with responsive custom variables */
+  --color-stone-950: var(--color-main-bg);
+  --color-stone-900: var(--color-card-bg);
+  --color-stone-850: var(--color-soft-borders);
+  --color-stone-800: var(--color-soft-borders);
+  --color-stone-700: var(--color-soft-borders);
+  
+  --color-stone-100: var(--color-main-text);
+  --color-stone-200: var(--color-main-text);
+  --color-stone-300: var(--color-secondary-text);
+  --color-stone-400: var(--color-secondary-text);
+  --color-stone-500: var(--color-secondary-text);
+  --color-stone-600: var(--color-secondary-text);
+
+  /* Map standard tailwind structures dynamically */
+  --color-slate-950: var(--color-main-bg);
+  --color-slate-900: var(--color-card-bg);
+  --color-slate-800: var(--color-soft-borders);
+  --color-slate-100: var(--color-main-text);
+  --color-slate-200: var(--color-main-text);
+  --color-slate-300: var(--color-secondary-text);
+  --color-slate-400: var(--color-secondary-text);
+  --color-slate-500: var(--color-secondary-text);
+
+  --color-zinc-950: var(--color-main-bg);
+  --color-zinc-900: var(--color-card-bg);
+  --color-zinc-800: var(--color-soft-borders);
+  --color-zinc-100: var(--color-main-text);
+  --color-zinc-200: var(--color-main-text);
+  --color-zinc-300: var(--color-secondary-text);
+
+  /* Buttons / badges configurations */
+  --color-amber-400: var(--color-secondary-btn);
+  --color-amber-500: var(--color-secondary-btn);
+  --color-amber-600: var(--color-secondary-btn-hover);
+  --color-amber-700: var(--color-secondary-btn-hover);
+
+  --color-emerald-400: var(--color-primary-btn);
+  --color-emerald-500: var(--color-primary-btn);
+  --color-emerald-600: var(--color-primary-btn-hover);
+
+  --color-rose-450: #DE7877;
+  --color-rose-500: #DE7877;
+  --color-rose-600: #C76362;
+
+  --color-brand-bg: var(--color-main-bg);
+  --color-brand-header: var(--color-soft-borders);
+  --color-brand-sidebar: var(--color-soft-borders);
+  --color-brand-card: var(--color-card-bg);
+  --color-brand-section: var(--color-main-bg);
+  --color-brand-podcast: var(--color-card-bg);
+
+  --animate-spin-hover: spin-hover 2s ease-in-out infinite;
+}
+
+@keyframes spin-hover {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Global scrollbar and font pairings */
+html, body {
+  background-color: var(--color-main-bg) !important;
+  color: var(--color-main-text) !important;
+  font-family: 'Georgia', Garamond, Cambria, serif !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* 🎨 CUSTOM LITERARY BRANDING CLASSE RULES */
+.login-wrapper {
+  background-color: var(--tarjeta-bloque) !important;
+  padding: 2.5rem;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(47, 42, 38, 0.15);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin: 0;
+  color: var(--texto-principal) !important;
+  letter-spacing: 1px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.8rem !important;
+  background-color: var(--fondo-base) !important;
+  border: 1px solid var(--acento-medio) !important;
+  border-radius: 4px !important;
+  color: var(--texto-principal) !important;
+  font-size: 1rem !important;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--acento-oscuro) !important;
+  box-shadow: 0 0 0 3px var(--acento-suave) !important;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 1rem !important;
+  background-color: var(--acento-oscuro) !important;
+  color: var(--fondo-base) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 1.1rem !important;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--acento-medio) !important;
+  color: var(--texto-principal) !important;
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-main-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-soft-borders);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-btn);
+}
+
+/* Hardcoded hex interceptors */
+.bg-\[\#0c0d10\] {
+  background-color: var(--color-main-bg) !important;
+}
+.bg-\[\#0c0d10\]\/40 {
+  background-color: var(--color-main-bg-40) !important;
+}
+.bg-\[\#0c0d10\]\/20 {
+  background-color: var(--color-main-bg-20) !important;
+}
+.bg-\[\#111419\] {
+  background-color: var(--color-card-bg) !important;
+}
+.bg-\[\#111419\]\/90 {
+  background-color: var(--color-card-bg-90) !important;
+}
+.bg-\[\#0f1217\] {
+  background-color: var(--color-card-bg) !important;
+}
+.bg-\[\#161a21\] {
+  background-color: var(--color-card-bg) !important;
+}
+.bg-\[\#161a21\]\/80 {
+  background-color: var(--color-card-bg-80) !important;
+}
+.bg-\[\#14171c\] {
+  background-color: var(--color-main-bg) !important;
+}
+.bg-\[\#1c1c1c\] {
+  background-color: var(--color-card-bg) !important;
+}
+.bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+.bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Let's adjust dark classes specifically for transience */
+.dark .bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+.dark .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Border overrides to soft lines instead of dark mode lines */
+.border-white\/5, .border-white\/10 {
+  border-color: var(--color-soft-borders) !important;
+}
+.border-stone-800, .border-zinc-800, .border-slate-800 {
+  border-color: var(--color-soft-borders) !important;
+}
+.border-red-900\/35, .border-red-900\/30, .border-emerald-500\/20 {
+  border-color: var(--color-soft-borders) !important;
+}
+
+/* Soft text overrides to keep perfect contrast */
+.text-slate-100, .text-stone-100, .text-zinc-100 {
+  color: var(--color-main-text) !important;
+}
+.text-slate-200, .text-stone-200, .text-zinc-200 {
+  color: var(--color-main-text) !important;
+}
+.text-slate-200\/90 {
+  color: var(--color-main-text) !important;
+  opacity: 0.9;
+}
+.text-slate-300, .text-stone-300, .text-zinc-300 {
+  color: var(--color-secondary-text) !important;
+}
+.text-slate-400, .text-stone-400, .text-zinc-400 {
+  color: var(--color-secondary-text) !important;
+}
+.text-slate-500, .text-stone-500, .text-zinc-500 {
+  color: var(--color-secondary-text) !important;
+}
+
+/* Elegant secondary gradient block */
+.bg-gradient-to-r.from-orange-950\/40.to-orange-900\/40 {
+  background: var(--color-badge-gold-bg) !important;
+  color: var(--color-gold-text) !important;
+}
+.text-amber-300 {
+  color: var(--color-gold-text) !important;
+}
+
+/* Cozy fields configurations */
+input, textarea, select {
+  background-color: var(--color-card-bg) !important;
+  color: var(--color-main-text) !important;
+  border-color: var(--color-soft-borders) !important;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-secondary-text) !important;
+  opacity: 0.7;
+}
+
+/* Explicit custom ivory classes mapped to support dark mode correctly */
+.bg-\[\#FFFDFB\] {
+  background-color: var(--color-card-bg) !important;
+}
+.border-\[\#E2D5C3\] {
+  border-color: var(--color-soft-borders) !important;
+}
+.bg-\[\#FAF6F0\] {
+  background-color: var(--color-main-bg) !important;
+}
+.border-\[\#E5D7C3\] {
+  border-color: var(--color-soft-borders) !important;
+}
+.text-\[\#362E25\] {
+  color: var(--color-main-text) !important;
+}
+.text-\[\#54493D\] {
+  color: var(--color-secondary-text) !important;
+}
+.bg-\[\#FAF0DE\] {
+  background-color: var(--color-badge-gold-bg) !important;
+}
+.text-\[\#B58B1B\] {
+  color: var(--color-gold-text) !important;
+}
+.bg-\[\#FCECEB\] {
+  background-color: rgba(222, 120, 119, 0.12) !important;
+}
+.text-\[\#DE7877\] {
+  color: #DE7877 !important;
+}
+.border-\[\#DE7877\]\/30 {
+  border-color: rgba(222, 120, 119, 0.3) !important;
+}
