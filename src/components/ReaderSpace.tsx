@@ -10,7 +10,7 @@ interface ReaderSpaceProps {
   userTier: 'Free' | 'Bronce' | 'Plata' | 'Oro';
   onEarnCoins?: (amount: number, reason: string) => void;
   customBooks?: any[];
-  userRole?: 'Escritor' | 'Lector';
+  userRole?: 'Escritor' | 'Lector' | 'Administrador';
 }
 
 interface Chapter {

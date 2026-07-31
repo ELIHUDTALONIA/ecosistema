@@ -54,12 +54,12 @@ export default function BlogSection({ articles, onLikeArticle, onAddBlogComment,
 
   if (selectedArticle) {
     return (
-      <div className="max-w-3xl mx-auto bg-stone-900 border border-stone-800 rounded-xl overflow-hidden shadow-lg">
+      <div className="max-w-3xl mx-auto bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-xl overflow-hidden shadow-[0_16px_42px_rgba(27,12,26,0.12)]">
         {/* Back header */}
-        <div className="bg-stone-950 p-4 border-b border-stone-800/80 flex flex-wrap gap-3 justify-between items-center">
+        <div className="bg-[var(--color-main-bg)] p-4 border-b border-[var(--color-soft-borders)]/60 flex flex-wrap gap-3 justify-between items-center">
           <button
             onClick={() => setSelectedArticleId(null)}
-            className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-amber-500 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs text-[var(--color-secondary-text)] hover:text-[var(--color-gold-text)] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Volver a La Trama y el Drama</span>
@@ -68,7 +68,7 @@ export default function BlogSection({ articles, onLikeArticle, onAddBlogComment,
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsReadingMode(true)}
-              className="flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-gold-text)] hover:text-[var(--color-primary-btn-hover)] bg-[rgba(109,60,82,0.12)] border border-[var(--color-soft-borders)]/50 px-3 py-1.5 rounded-lg transition-all hover:scale-105 active:scale-95 cursor-pointer"
               title="Iniciar Modo de Lectura inmersivo a pantalla completa"
             >
               <BookOpen className="w-3.5 h-3.5 text-amber-500 animate-pulse" />

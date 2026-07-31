@@ -8,12 +8,21 @@ interface UserProfileSectionProps {
   onArticlesChange?: (articles: BlogArticle[]) => void;
 }
 
-const LITERARY_AVATARS = [
+interface AvatarItem {
+  id: string;
+  name: string;
+  description: string;
+  url: string;
+  isCustom?: boolean;
+}
+
+const LITERARY_AVATARS: AvatarItem[] = [
   {
     id: "la_musa_surreal",
     name: "La Musa del Surrealismo",
     description: "Estilo óleo cálido pintado a mano, enfocado en el realismo mágico y la inspiración mística de las vanguardias.",
-    url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150"
+    url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
+    isCustom: false
   },
   {
     id: "escribano_hermetico",
@@ -320,7 +329,7 @@ export default function UserProfileSection({ onEarnCoins, articles, onArticlesCh
 
   // Avatar Modal States
   const [showAvatarModal, setShowAvatarModal] = useState(false);
-  const [avatarsList, setAvatarsList] = useState(LITERARY_AVATARS);
+  const [avatarsList, setAvatarsList] = useState<AvatarItem[]>(LITERARY_AVATARS);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationPrompt, setGenerationPrompt] = useState('');
   const [generatedSuccessMsg, setGeneratedSuccessMsg] = useState<string | null>(null);
@@ -531,31 +540,31 @@ export default function UserProfileSection({ onEarnCoins, articles, onArticlesCh
       
       {/* Intro Header */}
       <div className="text-center max-w-xl mx-auto space-y-2 mb-2">
-        <div className="inline-flex items-center gap-1.5 bg-amber-950/40 border border-amber-900/40 rounded-full px-3 py-1 text-xs text-amber-400 font-mono">
+        <div className="inline-flex items-center gap-1.5 bg-[rgba(109,60,82,0.14)] border border-[var(--color-soft-borders)]/50 rounded-full px-3 py-1 text-xs text-[var(--color-gold-text)] font-mono">
           <User className="w-3.5 h-3.5" />
           <span>Ficha de la Propiedad Intelectual</span>
         </div>
-        <h2 className="text-2.5xl font-serif text-slate-100 font-medium">Perfil de Autor y Portafolio</h2>
-        <p className="text-slate-400 text-xs font-sans">
+        <h2 className="text-2.5xl font-serif text-[var(--color-main-text)] font-medium">Perfil de Autor y Portafolio</h2>
+        <p className="text-[var(--color-secondary-text)] text-xs font-sans">
           Establece tu firma literaria, vincula tus redes externas de crítica y mantén en resguardo las maquetas registradas al Convenio de Berna.
         </p>
       </div>
 
       {/* Main Profile Card Section */}
-      <div className="bg-[#111419] border border-white/5 rounded-2xl overflow-hidden shadow-xl">
-        <div className="h-24 bg-gradient-to-r from-orange-900/50 via-amber-950/40 to-teal-950/20 relative" />
+      <div className="bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/50 rounded-2xl overflow-hidden shadow-[0_16px_44px_rgba(27,12,26,0.12)]">
+        <div className="h-24 bg-[linear-gradient(90deg,rgba(109,60,82,0.24),rgba(250,220,213,0.35),rgba(75,33,56,0.18))] relative" />
         
         <div className="px-6 md:px-8 pb-8 relative -mt-10">
-          <div className="flex flex-col md:flex-row gap-5 items-start md:items-end justify-between pb-6 border-b border-white/5">
+          <div className="flex flex-col md:flex-row gap-5 items-start md:items-end justify-between pb-6 border-b border-[var(--color-soft-borders)]/50">
             <div className="flex flex-col md:flex-row gap-4 items-center md:items-end text-center md:text-left">
               <div className="relative group cursor-pointer" onClick={() => setShowAvatarModal(true)} title="Haz clic para seleccionar un avatar personalizado de arte literario">
                 <img
                   src={profile.avatar}
                   alt={profile.name}
-                  className="w-24 h-24 rounded-2xl object-cover border-4 border-[#111419] shadow-md group-hover:opacity-85 transition-opacity duration-300"
+                  className="w-24 h-24 rounded-2xl object-cover border-4 border-[var(--color-card-bg)] shadow-md group-hover:opacity-85 transition-opacity duration-300"
                   referrerPolicy="no-referrer"
                 />
-                <span className="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-[#111419] rounded-full" />
+                <span className="absolute bottom-1 right-1 w-4 h-4 bg-[var(--color-primary-btn)] border-2 border-[var(--color-card-bg)] rounded-full" />
                 <div className="absolute inset-x-0 bottom-0 h-8 bg-black/70 rounded-b-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-[9px] text-white font-mono gap-1 select-none">
                   <Sparkles className="w-3 h-3 text-amber-400 animate-pulse" />
                   <span>Cambiar</span>
@@ -564,8 +573,8 @@ export default function UserProfileSection({ onEarnCoins, articles, onArticlesCh
               
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-serif text-xl font-bold text-slate-100 leading-none">{profile.name}</h3>
-                  <span className="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20 font-mono font-semibold">
+                  <h3 className="font-serif text-xl font-bold text-[var(--color-main-text)] leading-none">{profile.name}</h3>
+                  <span className="text-[10px] bg-[rgba(109,60,82,0.12)] text-[var(--color-gold-text)] px-2 py-0.5 rounded border border-[var(--color-soft-borders)]/50 font-mono font-semibold">
                     @{profile.username}
                   </span>
                 </div>
@@ -577,7 +586,7 @@ export default function UserProfileSection({ onEarnCoins, articles, onArticlesCh
                   <button
                     type="button"
                     onClick={() => setShowAvatarModal(true)}
-                    className="text-[10px] font-mono font-bold text-amber-400 hover:text-amber-300 transition-all bg-amber-500/10 hover:bg-amber-500/20 px-2 py-0.5 rounded border border-amber-500/20 flex items-center gap-1 cursor-pointer"
+                    className="text-[10px] font-mono font-bold text-[var(--color-gold-text)] hover:text-[var(--color-primary-btn-hover)] transition-all bg-[rgba(109,60,82,0.12)] hover:bg-[rgba(109,60,82,0.2)] px-2 py-0.5 rounded border border-[var(--color-soft-borders)]/50 flex items-center gap-1 cursor-pointer"
                   >
                     <Sparkles className="w-3 h-3 text-amber-500" />
                     <span>Arte Literario</span>
@@ -596,8 +605,8 @@ export default function UserProfileSection({ onEarnCoins, articles, onArticlesCh
               }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 isEditing
-                  ? 'bg-amber-500 text-black hover:bg-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5'
+                  ? 'bg-[var(--color-primary-btn)] text-[var(--color-main-bg)] hover:bg-[var(--color-primary-btn-hover)] shadow-[0_0_12px_rgba(75,33,56,0.18)]'
+                  : 'bg-[rgba(109,60,82,0.08)] hover:bg-[rgba(109,60,82,0.16)] text-[var(--color-main-text)] border border-[var(--color-soft-borders)]/50'
               }`}
             >
               {isEditing ? (

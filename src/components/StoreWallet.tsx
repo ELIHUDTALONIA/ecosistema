@@ -36,28 +36,28 @@ export default function StoreWallet({
       <div className="grid md:grid-cols-3 gap-6">
         
         {/* Balance Card stats */}
-        <div className="bg-gradient-to-br from-amber-950/40 via-stone-900 to-zinc-950 border-2 border-amber-600/25 rounded-2xl p-6 flex flex-col justify-between shadow-md relative overflow-hidden md:col-span-1">
+        <div className="bg-[linear-gradient(135deg,rgba(109,60,82,0.22),var(--color-card-bg),rgba(75,33,56,0.16))] border-2 border-[var(--color-soft-borders)]/40 rounded-2xl p-6 flex flex-col justify-between shadow-[0_14px_36px_rgba(27,12,26,0.1)] relative overflow-hidden md:col-span-1">
           {/* Decorative coin graphic background */}
           <div className="absolute top-2 right-2 opacity-5 pointer-events-none">
             <Coins className="w-32 h-32 text-amber-500" />
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] text-amber-500 font-mono tracking-widest uppercase font-bold block">
+            <span className="text-[10px] text-[var(--color-gold-text)] font-mono tracking-widest uppercase font-bold block">
               Tu Saldo Disponible
             </span>
             <div className="flex items-baseline gap-2 pt-1 font-mono">
-              <strong className="text-4xl font-bold text-amber-400">{walletBalance}</strong>
-              <span className="text-lg text-stone-400">🪙 MargenCoins</span>
+              <strong className="text-4xl font-bold text-[var(--color-gold-text)]">{walletBalance}</strong>
+              <span className="text-lg text-[var(--color-secondary-text)]">🪙 MargenCoins</span>
             </div>
-            <p className="text-[11px] text-stone-400 leading-relaxed font-sans pt-1">
+            <p className="text-[11px] text-[var(--color-secondary-text)] leading-relaxed font-sans pt-1">
               Esta es la moneda oficial de Notas al Margen. Úsala para comprar cubiertas refinadas, activar herramientas narrativas o sellar certificados intelectuales.
             </p>
           </div>
 
           <button
             onClick={handleTopUpSimulado}
-            className="w-full mt-6 bg-amber-655 hover:bg-amber-500 text-stone-950 font-sans font-bold text-xs py-2.5 px-4 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow"
+            className="w-full mt-6 bg-[linear-gradient(135deg,var(--color-primary-btn),var(--color-primary-btn-hover))] text-[var(--color-main-bg)] font-sans font-bold text-xs py-2.5 px-4 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow"
           >
             <RefreshCw className="w-3.5 h-3.5 animate-spin-hover" />
             <span>Recargar +100 🪙 Gratis</span>
@@ -65,9 +65,9 @@ export default function StoreWallet({
         </div>
 
         {/* Ledger Transaction History (Spans 2) */}
-        <div className="bg-stone-900 border border-stone-850 rounded-xl p-5 md:p-6 md:col-span-2 space-y-4 flex flex-col justify-between">
+        <div className="bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-xl p-5 md:p-6 md:col-span-2 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
-            <h4 className="font-serif text-sm font-bold text-stone-250 flex items-center gap-1.5 border-b border-stone-800 pb-2">
+            <h4 className="font-serif text-sm font-bold text-[var(--color-main-text)] flex items-center gap-1.5 border-b border-[var(--color-soft-borders)]/60 pb-2">
               <Coins className="w-5 h-5 text-amber-550" />
               <span>Historial Contable de la Cartera</span>
             </h4>
@@ -76,7 +76,7 @@ export default function StoreWallet({
               {transactions.map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center justify-between text-xs p-2.5 rounded bg-stone-950 border border-stone-850/60"
+                  className="flex items-center justify-between text-xs p-2.5 rounded bg-[var(--color-main-bg)] border border-[var(--color-soft-borders)]/50"
                 >
                   <div className="flex gap-2 items-center">
                     {t.type === 'ingreso' ? (
@@ -90,14 +90,14 @@ export default function StoreWallet({
                     )}
 
                     <div className="space-y-0.5">
-                      <p className="text-stone-300 font-sans font-medium line-clamp-1">{t.description}</p>
-                      <span className="text-[9px] text-stone-500 font-mono">{t.date}</span>
+                      <p className="text-[var(--color-main-text)] font-sans font-medium line-clamp-1">{t.description}</p>
+                      <span className="text-[9px] text-[var(--color-secondary-text)] font-mono">{t.date}</span>
                     </div>
                   </div>
 
                   <span
                     className={`font-mono text-xs font-bold ${
-                      t.type === 'ingreso' ? 'text-emerald-400' : 'text-rose-450'
+                      t.type === 'ingreso' ? 'text-[var(--color-gold-text)]' : 'text-[var(--color-primary-btn-hover)]'
                     }`}
                   >
                     {t.type === 'ingreso' ? '+' : '-'}{t.amount} 🪙
@@ -106,7 +106,7 @@ export default function StoreWallet({
               ))}
 
               {transactions.length === 0 && (
-                <p className="text-xs text-stone-500 italic text-center py-8 font-sans">No se han registrado transacciones todavía.</p>
+                <p className="text-xs text-[var(--color-secondary-text)] italic text-center py-8 font-sans">No se han registrado transacciones todavía.</p>
               )}
             </div>
           </div>

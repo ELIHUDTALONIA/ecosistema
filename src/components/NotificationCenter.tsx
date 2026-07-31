@@ -84,7 +84,7 @@ export default function NotificationCenter({
       {/* Bell toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative flex items-center justify-center p-2 rounded-full border border-stone-800 bg-[#161a21]/50 hover:bg-[#1c212a] text-slate-300 hover:text-slate-100 transition-all cursor-pointer shadow-sm group active:scale-95"
+        className="relative flex items-center justify-center p-2 rounded-full border border-[var(--color-soft-borders)]/50 bg-[rgba(109,60,82,0.12)] hover:bg-[rgba(109,60,82,0.2)] text-[var(--color-main-text)] hover:text-[var(--color-main-text)] transition-all cursor-pointer shadow-sm group active:scale-95"
         title="Ver bandeja de notificaciones en tiempo real"
       >
         {unreadCount > 0 ? (
@@ -94,7 +94,7 @@ export default function NotificationCenter({
         )}
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[8.5px] font-bold text-white shadow-md ring-2 ring-[#0c0d10] animate-pulse">
+          <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-primary-btn)] text-[8.5px] font-bold text-[var(--color-main-bg)] shadow-md ring-2 ring-[var(--color-main-bg)] animate-pulse">
             {unreadCount}
           </span>
         )}
@@ -107,11 +107,11 @@ export default function NotificationCenter({
             initial={{ opacity: 0, y: 15, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97, transition: { duration: 0.15 } }}
-            className="absolute right-0 mt-3.5 w-80 md:w-96 bg-zinc-950 border border-stone-800 rounded-xl shadow-2xl z-[999] overflow-hidden"
+            className="absolute right-0 mt-3.5 w-80 md:w-96 bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-xl shadow-2xl z-[999] overflow-hidden"
             id="notification-dropdown"
           >
             {/* Header part */}
-            <div className="p-4 bg-stone-900/90 border-b border-stone-850 flex items-center justify-between">
+            <div className="p-4 bg-[rgba(109,60,82,0.12)] border-b border-[var(--color-soft-borders)]/50 flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-sm font-bold text-slate-200 flex items-center gap-2">
                   <span>Campana al Margen</span>

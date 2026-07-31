@@ -7,7 +7,7 @@ interface SocialFeedProps {
   onAddPost: (content: string) => void;
   onLikePost: (postId: string) => void;
   onAddComment: (postId: string, commentContent: string) => void;
-  userRole: string;
+  userRole: Post['author']['role'];
   currentUserHandle?: string;
 }
 
@@ -94,11 +94,12 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
     if (!sharingPost) return;
     const author = sharingPost.author;
     
+    type AuthorRole = Post['author']['role'];
     // If the post being shared is already a repost, extract the true original to avoid multiple deep nesting
     let originalHandle = author.handle;
     let originalName = author.name;
     let originalAvatar = author.avatar;
-    let originalRole = author.role;
+    let originalRole: AuthorRole = author.role;
     let originalContent = sharingPost.content;
 
     if (sharingPost.content.startsWith('COMPARTIDO_DE|')) {
@@ -108,7 +109,7 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
         originalHandle = headerParts[1];
         originalName = headerParts[2];
         originalAvatar = headerParts[3];
-        originalRole = headerParts[4];
+        originalRole = headerParts[4] as AuthorRole;
         originalContent = parts[1];
       } catch (err) {
         console.error('Error nesting repost', err);
@@ -174,9 +175,9 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
         <div className="lg:col-span-8 space-y-6">
           
           {/* Create Post Form */}
-          <div className="bg-stone-900 border border-stone-800 rounded-xl p-5 shadow-sm">
-            <h3 className="text-stone-300 font-sans font-medium text-sm flex items-center gap-2 mb-3">
-              <PenTool className="w-4 h-4 text-amber-500" />
+          <div className="bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-xl p-5 shadow-[0_12px_30px_rgba(27,12,26,0.08)]">
+            <h3 className="text-[var(--color-main-text)] font-sans font-medium text-sm flex items-center gap-2 mb-3">
+              <PenTool className="w-4 h-4 text-[var(--color-gold-text)]" />
               <span>Escribe una nota al margen para la comunidad</span>
             </h3>
             <form onSubmit={handlePostSubmit} className="space-y-3">
@@ -184,15 +185,15 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
                 value={newPostContent}
                 onChange={(e) => setNewPostContent(e.target.value)}
                 placeholder="¿En qué estás pensando hoy? Comparte fragmentos de tu manuscrito, dudas estilísticas o recomendaciones..."
-                className="w-full min-h-[100px] bg-stone-950 text-stone-200 border border-stone-800 focus:border-amber-600 focus:ring-1 focus:ring-amber-600 rounded-lg p-3 text-sm resize-none outline-none transition-all placeholder:text-stone-600"
+                className="w-full min-h-[100px] bg-[var(--color-main-bg)] text-[var(--color-main-text)] border border-[var(--color-soft-borders)]/70 focus:border-[var(--color-primary-btn)] focus:ring-1 focus:ring-[var(--color-primary-btn)] rounded-lg p-3 text-sm resize-none outline-none transition-all placeholder:text-[var(--color-secondary-text)]"
               />
-              <div className="flex justify-between items-center pt-2 border-t border-stone-800/60">
-                <span className="text-xs text-stone-500">
-                  Por cada publicación sumas <strong className="text-amber-500 font-medium">5 MargenCoins 🪙</strong>
+              <div className="flex justify-between items-center pt-2 border-t border-[var(--color-soft-borders)]/60">
+                <span className="text-xs text-[var(--color-secondary-text)]">
+                  Por cada publicación sumas <strong className="text-[var(--color-gold-text)] font-medium">5 MargenCoins 🪙</strong>
                 </span>
                 <button
                   type="submit"
-                  className="bg-amber-600 hover:bg-amber-500 text-stone-950 font-sans font-bold text-xs py-2 px-4 rounded-md transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+                  className="bg-[linear-gradient(135deg,var(--color-primary-btn),var(--color-primary-btn-hover))] text-[var(--color-main-bg)] font-sans font-bold text-xs py-2 px-4 rounded-md transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Publicar</span>
@@ -202,14 +203,14 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
           </div>
 
           {/* Tab Filter Selectors */}
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+          <div className="flex items-center justify-between border-b border-[var(--color-soft-borders)]/60 pb-2">
             <div className="flex gap-2">
               <button
                 onClick={() => setFeedFilter('all')}
                 className={`py-1.5 px-3 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
                   feedFilter === 'all'
-                    ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                    : 'text-stone-400 hover:text-stone-200 border border-transparent'
+                    ? 'bg-[rgba(109,60,82,0.14)] text-[var(--color-gold-text)] border border-[var(--color-soft-borders)]/50'
+                    : 'text-[var(--color-secondary-text)] hover:text-[var(--color-main-text)] border border-transparent'
                 }`}
               >
                 <Rss className="w-3.5 h-3.5" />
@@ -219,8 +220,8 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
                 onClick={() => setFeedFilter('following')}
                 className={`py-1.5 px-3 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
                   feedFilter === 'following'
-                    ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                    : 'text-stone-400 hover:text-stone-200 border border-transparent'
+                    ? 'bg-[rgba(109,60,82,0.14)] text-[var(--color-gold-text)] border border-[var(--color-soft-borders)]/50'
+                    : 'text-[var(--color-secondary-text)] hover:text-[var(--color-main-text)] border border-transparent'
                 }`}
                 id="filter-following-btn"
               >
@@ -241,7 +242,7 @@ export default function SocialFeed({ posts, onAddPost, onLikePost, onAddComment,
                 const isUserPost = post.author.handle === currentUserHandle;
 
                 return (
-                  <div key={post.id} className="bg-stone-900 border border-stone-800 rounded-xl p-5 shadow-sm space-y-4 transition-all hover:border-stone-800/80">
+                  <div key={post.id} className="bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-xl p-5 shadow-[0_10px_28px_rgba(27,12,26,0.08)] space-y-4 transition-all hover:border-[var(--color-soft-borders)]/80">
                     
                     {/* Header */}
                     <div className="flex justify-between items-start">

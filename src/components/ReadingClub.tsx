@@ -269,18 +269,18 @@ export default function ReadingClub({ talks, sessions, onAddTalk, onAddSession, 
     <div className="space-y-8 max-w-6xl mx-auto px-4 md:px-0">
       
       {/* Header intro */}
-      <div className="bg-[#FFFDFB] border border-[#E2D5C3] rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 justify-between shadow-sm relative overflow-hidden">
+      <div className="bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 justify-between shadow-[0_14px_36px_rgba(27,12,26,0.1)] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400/5 rounded-full blur-2xl" />
         <div className="flex-1 space-y-4">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] bg-[#FAF0DE] text-[#B58B1B] border border-[#C59B27]/30 rounded-full px-3 py-1 font-mono uppercase tracking-wider font-semibold">
+            <span className="text-[10px] bg-[rgba(109,60,82,0.12)] text-[var(--color-gold-text)] border border-[var(--color-soft-borders)]/50 rounded-full px-3 py-1 font-mono uppercase tracking-wider font-semibold">
               Club de Lectura Oficial ✦ Ecos de Papel
             </span>
           </div>
-          <h2 className="text-3xl font-serif text-[#362E25] font-bold tracking-tight">
+          <h2 className="text-3xl font-serif text-[var(--color-main-text)] font-bold tracking-tight">
             Donde las páginas toman voz en común
           </h2>
-          <p className="text-[#54493D] text-xs leading-relaxed max-w-xl">
+          <p className="text-[var(--color-secondary-text)] text-xs leading-relaxed max-w-xl">
             Sumergirse en <strong className="text-[#B58B1B] font-serif font-semibold">Ecos de Papel</strong> es acortar distancias a través del amor por el lenguaje. Únete al grupo de lectores apasionados, asiste a las tertulias en directo o agenda sesiones co-lectivas guiadas por audio.
           </p>
           
@@ -289,21 +289,21 @@ export default function ReadingClub({ talks, sessions, onAddTalk, onAddSession, 
               <>
                 <button
                   onClick={() => setShowTalkModal(true)}
-                  className="bg-[#362E25] hover:bg-[#4D3B2C] text-white text-xs font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-sm"
+                  className="bg-[linear-gradient(135deg,var(--color-primary-btn),var(--color-primary-btn-hover))] text-[var(--color-main-bg)] text-xs font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-sm"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Crear Tertulia / Charla (Admin)</span>
                 </button>
                 <button
                   onClick={() => setShowSessionModal(true)}
-                  className="border border-[#E2D5C3] hover:bg-[#FAF6F0] text-[#362E25] text-xs font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="border border-[var(--color-soft-borders)]/60 hover:bg-[rgba(109,60,82,0.08)] text-[var(--color-main-text)] text-xs font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                 >
                   <Users className="w-4 h-4 text-[#8A9C84]" />
                   <span>Programar Sesión Discord (Admin)</span>
                 </button>
               </>
             ) : (
-              <div className="inline-flex items-center gap-2 px-3 py-2 border border-[#E2D5C3] bg-[#FFFBF4] rounded-lg text-amber-800 text-[11px] font-sans">
+              <div className="inline-flex items-center gap-2 px-3 py-2 border border-[var(--color-soft-borders)]/60 bg-[rgba(109,60,82,0.08)] rounded-lg text-[var(--color-gold-text)] text-[11px] font-sans">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Solo el Coordinador del Club (Administrador) puede programar sesiones o tertulias.</span>
               </div>
@@ -318,9 +318,9 @@ export default function ReadingClub({ talks, sessions, onAddTalk, onAddSession, 
       </div>
 
       {/* 📖 LIBRO EN LECTURA ACTIVA */}
-      <div className="bg-[#FAF6F0] border-2 border-[#E2D5C3] rounded-2xl p-6 md:p-8 space-y-4 shadow-sm relative overflow-hidden">
+      <div className="bg-[var(--color-main-bg)] border-2 border-[var(--color-soft-borders)]/50 rounded-2xl p-6 md:p-8 space-y-4 shadow-sm relative overflow-hidden">
         {/* Decorative corner tag */}
-        <div className="absolute top-0 right-0 bg-[#362E25] text-white text-[9px] font-mono tracking-wider uppercase px-4 py-1.5 rounded-bl-xl font-bold">
+        <div className="absolute top-0 right-0 bg-[var(--color-primary-btn)] text-[var(--color-main-bg)] text-[9px] font-mono tracking-wider uppercase px-4 py-1.5 rounded-bl-xl font-bold">
           Lectura Oficial en Vivo
         </div>
 

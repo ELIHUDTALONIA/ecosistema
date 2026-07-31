@@ -2,52 +2,51 @@
 @import "tailwindcss";
 
 :root {
-  --fondo-base: #F6F2EE;
-  --tarjeta-bloque: #D6C2B5;
-  --texto-principal: #2F2A26;
-  --acento-suave: #D7E6D8;
-  --acento-medio: #B8C7B6;
-  --acento-oscuro: #5E6C60;
+  --fondo-base: #FADCD5;
+  --tarjeta-bloque: #F8E4DE;
+  --texto-principal: #4B2138;
+  --acento-suave: #E8C7D3;
+  --acento-medio: #6D3C52;
+  --acento-oscuro: #4B2138;
 
-  /* LIGHT MODE PALETTE mapped to client brand values */
+  /* LIGHT MODE PALETTE mapped to the requested brand values */
   --color-main-bg: var(--fondo-base);
   --color-card-bg: var(--tarjeta-bloque);
   --color-main-text: var(--texto-principal);
-  --color-secondary-text: var(--acento-oscuro);
-  --color-primary-btn: var(--acento-oscuro);
-  --color-primary-btn-hover: var(--acento-medio);
-  --color-secondary-btn: var(--acento-medio);
+  --color-secondary-text: #765D67;
+  --color-primary-btn: var(--acento-medio);
+  --color-primary-btn-hover: var(--acento-oscuro);
+  --color-secondary-btn: #6D3C52;
   --color-secondary-btn-hover: var(--acento-suave);
-  --color-soft-borders: var(--acento-medio);
+  --color-soft-borders: #765D67;
   
-  --color-main-bg-40: rgba(246, 242, 238, 0.4);
-  --color-main-bg-20: rgba(246, 242, 238, 0.2);
-  --color-card-bg-90: rgba(214, 194, 181, 0.9);
-  --color-card-bg-80: rgba(214, 194, 181, 0.8);
+  --color-main-bg-40: rgba(250, 220, 213, 0.4);
+  --color-main-bg-20: rgba(250, 220, 213, 0.2);
+  --color-card-bg-90: rgba(248, 228, 222, 0.9);
+  --color-card-bg-80: rgba(248, 228, 222, 0.8);
   
-  --color-gold-text: var(--acento-oscuro);
-  --color-badge-gold-bg: rgba(215, 230, 216, 0.4);
+  --color-gold-text: #6D3C52;
+  --color-badge-gold-bg: rgba(109, 60, 82, 0.12);
 }
 
 .dark, html.dark, .dark body {
-  /* Keep cohesive warm system across states */
-  --color-main-bg: #2F2A26;
-  --color-card-bg: #413B36;
-  --color-main-text: #F6F2EE;
-  --color-secondary-text: #B8C7B6;
-  --color-primary-btn: #B8C7B6;
-  --color-primary-btn-hover: #D7E6D8;
-  --color-secondary-btn: #D7E6D8;
-  --color-secondary-btn-hover: #F6F2EE;
-  --color-soft-borders: #5E6C60;
+  --color-main-bg: #1B0C1A;
+  --color-card-bg: #2D222F;
+  --color-main-text: #FADCD5;
+  --color-secondary-text: #E8C7D3;
+  --color-primary-btn: #6D3C52;
+  --color-primary-btn-hover: #765D67;
+  --color-secondary-btn: #4B2138;
+  --color-secondary-btn-hover: #FADCD5;
+  --color-soft-borders: #765D67;
   
-  --color-main-bg-40: rgba(47, 42, 38, 0.4);
-  --color-main-bg-20: rgba(47, 42, 38, 0.2);
-  --color-card-bg-90: rgba(65, 59, 54, 0.9);
-  --color-card-bg-80: rgba(65, 59, 54, 0.8);
+  --color-main-bg-40: rgba(27, 12, 26, 0.4);
+  --color-main-bg-20: rgba(27, 12, 26, 0.2);
+  --color-card-bg-90: rgba(45, 34, 47, 0.9);
+  --color-card-bg-80: rgba(45, 34, 47, 0.8);
 
-  --color-gold-text: #D7E6D8;
-  --color-badge-gold-bg: rgba(94, 108, 96, 0.25);
+  --color-gold-text: #FADCD5;
+  --color-badge-gold-bg: rgba(109, 60, 82, 0.25);
 }
 
 @theme {
@@ -118,18 +117,24 @@
 
 /* Global scrollbar and font pairings */
 html, body {
-  background-color: var(--color-main-bg) !important;
+  background: linear-gradient(135deg, var(--color-main-bg) 0%, var(--color-card-bg) 100%) !important;
   color: var(--color-main-text) !important;
-  font-family: 'Georgia', Garamond, Cambria, serif !important;
+  font-family: 'Cormorant Garamond', 'Georgia', Garamond, Cambria, serif !important;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: rgba(109, 60, 82, 0.3);
+  color: var(--color-main-text);
 }
 
 /* 🎨 CUSTOM LITERARY BRANDING CLASSE RULES */
 .login-wrapper {
-  background-color: var(--tarjeta-bloque) !important;
+  background: linear-gradient(145deg, var(--color-card-bg), rgba(109, 60, 82, 0.08)) !important;
   padding: 2.5rem;
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(47, 42, 38, 0.15);
+  border-radius: 14px;
+  border: 1px solid rgba(109, 60, 82, 0.18);
+  box-shadow: 0 12px 30px rgba(27, 12, 26, 0.16);
   width: 100%;
   max-width: 380px;
   display: flex;
@@ -141,7 +146,7 @@ html, body {
   text-align: center;
   font-size: 1.8rem;
   margin: 0;
-  color: var(--texto-principal) !important;
+  color: var(--color-main-text) !important;
   letter-spacing: 1px;
 }
 
@@ -172,19 +177,22 @@ html, body {
 .btn-submit {
   width: 100%;
   padding: 1rem !important;
-  background-color: var(--acento-oscuro) !important;
+  background: linear-gradient(135deg, var(--acento-medio), var(--acento-oscuro)) !important;
   color: var(--fondo-base) !important;
   border: none !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   font-size: 1.1rem !important;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.1s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 8px 18px rgba(75, 33, 56, 0.2);
 }
 
 .btn-submit:hover {
-  background-color: var(--acento-medio) !important;
-  color: var(--texto-principal) !important;
+  background: linear-gradient(135deg, var(--acento-oscuro), var(--acento-medio)) !important;
+  color: var(--fondo-base) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(75, 33, 56, 0.24);
 }
 
 .btn-submit:active {
@@ -337,4 +345,47 @@ input::placeholder, textarea::placeholder {
 }
 .border-\[\#DE7877\]\/30 {
   border-color: rgba(222, 120, 119, 0.3) !important;
+}
+
+/* Legacy Tailwind surfaces mapped to the new editorial palette */
+.bg-stone-900, .bg-stone-950, .bg-zinc-900, .bg-zinc-950, .bg-slate-900, .bg-slate-950,
+.bg-\[\#111419\], .bg-\[\#161a21\], .bg-\[\#0c0d10\], .bg-\[\#0f1217\], .bg-\[\#1c1c1c\] {
+  background-color: var(--color-card-bg) !important;
+}
+.bg-stone-800, .bg-stone-700, .bg-zinc-800, .bg-zinc-700, .bg-slate-800, .bg-slate-700 {
+  background-color: var(--color-soft-borders) !important;
+}
+.border-stone-800, .border-stone-850, .border-zinc-800, .border-zinc-850, .border-slate-800, .border-slate-850,
+.border-white\/5, .border-white\/10, .border-red-900\/35, .border-red-900\/30, .border-emerald-500\/20 {
+  border-color: var(--color-soft-borders) !important;
+}
+.text-stone-100, .text-stone-200, .text-zinc-100, .text-zinc-200, .text-slate-100, .text-slate-200 {
+  color: var(--color-main-text) !important;
+}
+.text-stone-300, .text-stone-400, .text-stone-500, .text-zinc-300, .text-zinc-400, .text-zinc-500, .text-slate-300, .text-slate-400, .text-slate-500 {
+  color: var(--color-secondary-text) !important;
+}
+.bg-amber-500, .bg-amber-600, .bg-amber-400, .bg-amber-950, .bg-amber-500\/10 {
+  background-color: var(--color-primary-btn) !important;
+}
+.text-amber-500, .text-amber-400, .text-amber-300 {
+  color: var(--color-gold-text) !important;
+}
+.bg-emerald-500, .bg-emerald-600, .bg-emerald-400, .bg-emerald-950 {
+  background-color: var(--color-primary-btn) !important;
+}
+.text-emerald-500, .text-emerald-400 {
+  color: var(--color-primary-btn) !important;
+}
+.bg-\[\#FAF6F0\], .bg-\[\#FFFDFB\], .bg-\[\#FFFBF4\], .bg-\[\#FCFAF7\], .bg-\[\#FCFCFC\], .bg-\[\#FAF4E8\], .bg-\[\#FAF0DE\] {
+  background-color: var(--color-card-bg) !important;
+}
+.border-\[\#E2D5C3\], .border-\[\#E5D7C3\], .border-\[\#EFE5D1\] {
+  border-color: var(--color-soft-borders) !important;
+}
+.text-\[\#362E25\], .text-\[\#3D3023\], .text-\[\#54493D\], .text-\[\#8B7355\] {
+  color: var(--color-main-text) !important;
+}
+.text-\[\#5E6C60\], .text-\[\#B58B1B\], .text-\[\#A27B5C\] {
+  color: var(--color-gold-text) !important;
 }

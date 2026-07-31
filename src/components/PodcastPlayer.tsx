@@ -123,25 +123,25 @@ export default function PodcastPlayer({ episodes, onAddEpisode, userRole }: Podc
     <div className="space-y-8 max-w-5xl mx-auto px-4 md:px-0">
       
       {/* Elegantly styled header section representing the Podcast (Image 4) */}
-      <div className="bg-[#FFFDFB] border border-[#E2D5C3] rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 justify-between shadow-sm relative overflow-hidden">
+      <div className="bg-[var(--color-card-bg)] border border-[var(--color-soft-borders)]/60 rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 justify-between shadow-[0_14px_36px_rgba(27,12,26,0.1)] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400/5 rounded-full blur-2xl" />
         <div className="flex-1 space-y-4">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] bg-[#FAF0DE] text-[#B58B1B] border border-[#C59B27]/30 rounded-full px-3 py-1 font-mono uppercase tracking-wider font-semibold">
+            <span className="text-[10px] bg-[rgba(109,60,82,0.12)] text-[var(--color-gold-text)] border border-[var(--color-soft-borders)]/50 rounded-full px-3 py-1 font-mono uppercase tracking-wider font-semibold">
               Canal Oficial ✦ Estación Acústica
             </span>
           </div>
-          <h2 className="text-3xl font-serif text-[#362E25] font-bold tracking-tight">
+          <h2 className="text-3xl font-serif text-[var(--color-main-text)] font-bold tracking-tight">
             Notas al Margen Podcast
           </h2>
-          <p className="text-[#54493D] text-xs leading-relaxed max-w-xl font-sans">
+          <p className="text-[var(--color-secondary-text)] text-xs leading-relaxed max-w-xl font-sans">
             Sintoniza las pláticas más honestas e ingeniosas sobre el oficio de crear mundos con tinta. Acompaña a <strong className="text-[#B58B1B] font-serif font-semibold">Misael</strong> y a nuestro selecto grupo de comentaristas para desvelar anécdotas, debates y secretos literarios.
           </p>
           {userRole === 'Administrador' && (
             <div className="pt-2">
               <button
                 onClick={() => setShowAdminPanel(!showAdminPanel)}
-                className="bg-[#362E25] hover:bg-[#4D3B2C] text-white text-xs font-semibold py-2.5 px-4 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+                className="bg-[linear-gradient(135deg,var(--color-primary-btn),var(--color-primary-btn-hover))] text-[var(--color-main-bg)] text-xs font-semibold py-2.5 px-4 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
               >
                 <Radio className="w-4 h-4 text-amber-400 animate-pulse" />
                 <span>{showAdminPanel ? 'Ocultar Consola de Carga' : 'Subir Nuevo Episodio / Contenido (Admin)'}</span>
@@ -158,7 +158,7 @@ export default function PodcastPlayer({ episodes, onAddEpisode, userRole }: Podc
 
       {/* ADMIN PANEL CONTAINER */}
       {showAdminPanel && userRole === 'Administrador' && (
-        <div className="bg-white border-2 border-amber-600/30 rounded-2xl p-6 md:p-8 space-y-6 shadow-md animate-in fade-in duration-300">
+        <div className="bg-[var(--color-card-bg)] border-2 border-[var(--color-soft-borders)]/50 rounded-2xl p-6 md:p-8 space-y-6 shadow-[0_16px_44px_rgba(27,12,26,0.12)] animate-in fade-in duration-300">
           <div className="flex items-center justify-between border-b border-[#E2D5C3] pb-3">
             <div className="flex items-center gap-2">
               <div className="bg-amber-100 p-2 rounded-lg text-amber-700">

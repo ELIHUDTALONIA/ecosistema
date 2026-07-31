@@ -73,7 +73,7 @@ import {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<
-    'social' | 'blog' | 'club' | 'museum' | 'workshop' | 'library' | 'podcast' | 'editorial' | 'store' | 'profile'
+    'social' | 'blog' | 'club' | 'museum' | 'workshop' | 'library' | 'podcast' | 'editorial' | 'store' | 'profile' | 'onboarding' | 'readerspace' | 'adminpanel'
   >('social');
 
   // Sidebar responsive mobile state
@@ -820,7 +820,7 @@ export default function App() {
             name,
             username,
             role,
-            tier: role === 'Escritor' ? 'Premium de Autor' : 'Lector de Oro',
+            tier: 'Oro',
             coins: walletBalance
           });
           setIsLoggedIn(true);

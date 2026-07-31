@@ -3,7 +3,7 @@ export interface Post {
   author: {
     name: string;
     avatar: string;
-    role: 'Escritor' | 'Lector' | 'Editor';
+    role: 'Escritor' | 'Lector' | 'Editor' | 'Administrador';
     handle: string;
   };
   content: string;
